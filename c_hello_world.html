@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C 语言 Hello World 教程</title>
+    <style>
+        :root {
+            --primary-color: #24292e;
+            --accent-color: #0366d6;
+            --bg-color: #f6f8fa;
+            --text-color: #24292e;
+            --border-color: #e1e4e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 6px;
+        }
+
+        h2 {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+            margin-top: 1.5em;
+        }
+
+        h3 {
+            margin-top: 1.5em;
+        }
+
+        code {
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            background-color: rgba(27,31,35,0.05);
+            border-radius: 3px;
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        }
+
+        pre {
+            padding: 16px;
+            overflow: auto;
+            font-size: 85%;
+            line-height: 1.45;
+            background-color: #f6f8fa;
+            border-radius: 3px;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        .filename {
+            font-weight: bold;
+            color: #d73a49;
+            font-family: monospace;
+        }
+
+        .step {
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #586069;
+            font-size: 0.9rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>C 语言 Hello World 教程</h1>
+    <p>从创建一个简单的 C 程序开始你的编程之旅</p>
+</header>
+
+<div class="container">
+    <a href="index.html" class="back-link">← 返回首页</a>
+
+    <div class="step">
+        <h2>1. 准备工作</h2>
+        <p>你需要一个文本编辑器（如 VS Code, Notepad++, Sublime Text）和一个 C 语言编译器（如 GCC）。</p>
+    </div>
+
+    <div class="step">
+        <h2>2. 创建源代码文件</h2>
+        <p>创建一个新的文本文件，并将其命名为 <span class="filename">hello.c</span>。</p>
+        <p><strong>注意：</strong> 文件名是 <code>hello</code>，扩展名必须是 <code>.c</code>。</p>
+        
+        <h3>代码内容：</h3>
+        <p>在 <span class="filename">hello.c</span> 中输入以下代码：</p>
+        <pre><code class="language-c">#include <stdio.h>
+
+int main() {
+    printf("Hello, World!\n");
+    return 0;
+}</code></pre>
+    </div>
+
+    <div class="step">
+        <h2>3. 编译程序</h2>
+        <p>打开终端（Terminal）或命令提示符（Command Prompt），导航到 <span class="filename">hello.c</span> 文件所在的目录。</p>
+        <p>运行以下编译命令：</p>
+        <pre><code>gcc hello.c -o hello</code></pre>
+        
+        <p><strong>说明：</strong></p>
+        <ul>
+            <li><code>gcc</code> 是编译器命令。</li>
+            <li><code>hello.c</code> 是你的源代码文件。</li>
+            <li><code>-o hello</code> 指定输出的可执行文件名称。</li>
+        </ul>
+
+        <p>编译成功后，你会发现当前目录下多了一个可执行文件：</p>
+        <ul>
+            <li>在 Windows 上，它叫 <span class="filename">hello.exe</span></li>
+            <li>在 Linux/macOS 上，它叫 <span class="filename">hello</span></li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>4. 运行程序</h2>
+        <p>在终端中继续输入命令来运行程序：</p>
+        
+        <h3>Windows:</h3>
+        <pre><code>hello.exe</code></pre>
+        <p>或者：</p>
+        <pre><code>.\hello.exe</code></pre>
+
+        <h3>Linux / macOS:</h3>
+        <pre><code>./hello</code></pre>
+
+        <h3>预期输出：</h3>
+        <pre><code>Hello, World!</code></pre>
+    </div>
+
+    <div class="step">
+        <h2>5. 将代码上传到 GitHub</h2>
+        <p>现在你已经完成了代码编写，接下来我们要把它保存到 GitHub 上。假设你已经创建并克隆了一个 GitHub 仓库。</p>
+
+        <h3>第一步：检查状态</h3>
+        <p>查看哪些文件发生了变化。你会看到 <span class="filename">hello.c</span> 和编译出来的可执行文件。</p>
+        <pre><code>git status</code></pre>
+
+        <h3>第二步：忽略编译文件 (重要!)</h3>
+        <p>我们通常只提交源代码 (<span class="filename">hello.c</span>)，而不提交编译生成的可执行文件 (<span class="filename">hello.exe</span> 或 <span class="filename">hello</span>)。</p>
+        <p>创建一个名为 <span class="filename">.gitignore</span> 的文件，并在其中添加以下内容：</p>
+        <pre><code>*.exe
+hello
+*.o</code></pre>
+
+        <h3>第三步：添加文件到暂存区</h3>
+        <p>将源代码和忽略规则文件添加到 Git 的暂存区。注意不要添加 <span class="filename">hello.exe</span>。</p>
+        <pre><code>git add hello.c .gitignore</code></pre>
+
+        <h3>第四步：提交更改 (Commit)</h3>
+        <p>将暂存区的更改保存到本地仓库的历史记录中。</p>
+        <pre><code>git commit -m "Add Hello World C program and gitignore"</code></pre>
+
+        <h3>第五步：推送到 GitHub (Push)</h3>
+        <p>将本地的提交上传到 GitHub 远程仓库。</p>
+        <pre><code>git push origin main</code></pre>
+        <p>现在，刷新你的 GitHub 仓库页面，你就能看到 <span class="filename">hello.c</span> 了！</p>
+    </div>
+
+    <div class="step">
+        <h2>6. 从 GitHub 获取更新 (Pull)</h2>
+        <p>如果你在另一台电脑上修改了代码并推送到了 GitHub，或者你的队友更新了仓库。你需要把这些更新拉取到当前电脑。</p>
+        <pre><code>git pull origin main</code></pre>
+        <p>这会下载最新的提交并合并到只要你的本地分支。</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>Managed with ❤️ on GitHub</p>
+</footer>
+
+</body>
+</html>

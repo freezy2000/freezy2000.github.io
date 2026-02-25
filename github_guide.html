@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 使用指南</title>
+    <style>
+        :root {
+            --primary-color: #24292e;
+            --accent-color: #0366d6;
+            --bg-color: #f6f8fa;
+            --text-color: #24292e;
+            --border-color: #e1e4e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 6px;
+        }
+
+        h2 {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+            margin-top: 1.5em;
+        }
+
+        h3 {
+            margin-top: 1.5em;
+        }
+
+        code {
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            background-color: rgba(27,31,35,0.05);
+            border-radius: 3px;
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        }
+
+        pre {
+            padding: 16px;
+            overflow: auto;
+            font-size: 85%;
+            line-height: 1.45;
+            background-color: #f6f8fa;
+            border-radius: 3px;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        ul {
+            padding-left: 2em;
+        }
+
+        .step {
+            margin-bottom: 2rem;
+        }
+
+        .note {
+            background-color: #e1f5fe;
+            border-left: 5px solid #03a9f4;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #586069;
+            font-size: 0.9rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>GitHub 入门与使用指南</h1>
+    <p>从零开始掌握全球最大的代码托管平台</p>
+</header>
+
+<div class="container">
+    <a href="index.html" class="back-link">← 返回首页</a>
+
+    <div class="step">
+        <h2>1. 什么是 GitHub?</h2>
+        <p>GitHub 是一个基于 Git 的代码托管与协作平台。它不仅让开发者存储和管理代码版本，还提供了强大的社交网络功能，如 Issue 跟踪、Wiki、Pull Request 等，是开源社区的核心。</p>
+    </div>
+
+    <div class="step">
+        <h2>2. 注册与配置</h2>
+        <h3>注册账号</h3>
+        <p>访问 <a href="https://github.com" target="_blank">github.com</a>，点击右上角的 "Sign up"，按照提示填写用户名、邮箱和密码。</p>
+        
+        <h3>安装 Git</h3>
+        <p>在使用 GitHub 之前，你需要先在本地安装 Git 工具。</p>
+        <ul>
+            <li><strong>Windows:</strong> 下载 <a href="https://git-scm.com/download/win" target="_blank">Git for Windows</a></li>
+            <li><strong>Mac:</strong> 使用 Homebrew 安装: <code>brew install git</code></li>
+            <li><strong>Linux:</strong> 使用包管理器: <code>sudo apt-get install git</code></li>
+        </ul>
+
+        <h3>配置用户信息</h3>
+        <pre><code>git config --global user.name "你的用户名"
+git config --global user.email "你的邮箱@example.com"</code></pre>
+    </div>
+
+    <div class="step">
+        <h2>3. 核心概念与操作</h2>
+        
+        <h3>仓库 (Repository)</h3>
+        <p>仓库是项目的存储空间。它可以包含文件夹、文件、图片、视频、电子表格和数据集等。</p>
+
+        <h3>常用 Git 命令</h3>
+        <p>以下是日常开发中最常用的命令：</p>
+        
+        <ul>
+            <li><strong>克隆仓库 (Clone):</strong> 将远程仓库下载到本地
+                <pre><code>git clone https://github.com/username/repository.git</code></pre>
+            </li>
+            <li><strong>查看状态 (Status):</strong> 查看文件修改状态
+                <pre><code>git status</code></pre>
+            </li>
+            <li><strong>添加文件 (Add):</strong> 将修改添加到暂存区
+                <pre><code>git add .</code></pre>
+            </li>
+            <li><strong>提交更改 (Commit):</strong> 保存暂存区的修改
+                <pre><code>git commit -m "提交说明：描述你做了什么修改"</code></pre>
+            </li>
+            <li><strong>推送到远程 (Push):</strong> 将本地提交推送到 GitHub
+                <pre><code>git push origin main</code></pre>
+            </li>
+            <li><strong>拉取更新 (Pull):</strong> 获取远程仓库的最新修改
+                <pre><code>git pull origin main</code></pre>
+            </li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>4. 团队协作流程</h2>
+        <div class="note">
+            GitHub 的协同工作通常遵循 "Fork & Pull" 或 "Shared Repository" 模式。
+        </div>
+
+        <h3>分支 (Branch)</h3>
+        <p>分支用于并行开发。主分支 (main/master) 通常用于部署生产环境，开发新功能应创建新分支。</p>
+        <pre><code># 创建并切换到新分支
+git checkout -b feature-new-login</code></pre>
+
+        <h3>Pull Request (PR)</h3>
+        <p>当你完成了分支上的开发，想把代码合并回主分支时，就需要发起一个 Pull Request。这允许团队成员对你的代码进行审查 (Code Review) 和讨论。</p>
+        
+        <h3>Issue (问题追踪)</h3>
+        <p>Issue 用于跟踪待办事项、Bug 报告、功能请求等。它是项目管理的重要工具。</p>
+    </div>
+
+    <div class="step">
+        <h2>5. 进阶功能</h2>
+        <ul>
+            <li><strong>GitHub Actions:</strong> 自动化 CI/CD 流程，自动构建、测试和部署代码。</li>
+            <li><strong>GitHub Pages:</strong> 免费托管静态网站（也就是你现在看到的这个页面！）。</li>
+            <li><strong>Projects:</strong> 看板式的项目管理工具。</li>
+        </ul>
+
+        <h3>更多教程</h3>
+        <ul>
+            <li><a href="c_hello_world.html">C 语言 Hello World 入门教程</a> - 学习如何编写、编译和运行你的第一个 C 程序。</li>
+            <li><a href="lab1.html">实验1: 开发环境的配置</a> - 详细的实验指导书模板。</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    <p>Managed with ❤️ on GitHub | <a href="https://github.com/freezy2000" target="_blank">My Profile</a></p>
+</footer>
+
+</body>
+</html>
