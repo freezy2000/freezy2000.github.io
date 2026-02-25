@@ -11,4 +11,5 @@
 - [C 语言 Hello World 实战](https://freezy2000.github.io/c_hello_world.html): 创建、编译、运行 C 程序并上传至 GitHub。
 - [实验1: Arduino IDE 安装与 ESP32 环境配置](https://freezy2000.github.io/lab1.html): Arduino IDE 安装及 ESP32 开发板环境配置指南。
 - [实验2: 基础IO实验 - LED闪烁控制](https://freezy2000.github.io/lab2.html): 学习 ESP32 GPIO 输出控制，实现 LED 闪烁及 SOS 信号。
+- [实验3: LED呼吸灯实验流程](https://freezy2000.github.io/lab3.html): 使用 PWM 技术实现 LED 呼吸灯效果。
 

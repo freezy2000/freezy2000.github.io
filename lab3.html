@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验3: LED呼吸灯实验流程</title>
+    <style>
+        :root {
+            --primary-color: #24292e;
+            --accent-color: #0366d6;
+            --bg-color: #f6f8fa;
+            --text-color: #24292e;
+            --border-color: #e1e4e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 6px;
+        }
+
+        h2 {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+            margin-top: 1.5em;
+        }
+
+        h3 {
+            margin-top: 1.5em;
+            color: #24292e;
+        }
+
+        code {
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            background-color: rgba(27,31,35,0.05);
+            border-radius: 3px;
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        }
+
+        pre {
+            padding: 16px;
+            overflow: auto;
+            font-size: 85%;
+            line-height: 1.45;
+            background-color: #f6f8fa;
+            border-radius: 3px;
+        }
+
+        ul, ol {
+            padding-left: 2em;
+        }
+
+        .step {
+            margin-bottom: 2rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #586069;
+            font-size: 0.9rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>实验3: LED呼吸灯实验流程</h1>
+    <p>使用 ESP32 PWM 技术实现呼吸灯效果</p>
+</header>
+
+<div class="container">
+    <a href="index.html" class="back-link">← 返回首页</a>
+
+    <div class="step">
+        <h2>一、实验目标</h2>
+        <p>使用 ESP32 开发板自带的 LED 灯（通常连接在 GPIO2），通过 PWM（脉冲宽度调制）技术实现呼吸灯效果。</p>
+    </div>
+
+    <div class="step">
+        <h2>二、实验器材</h2>
+        <ul>
+            <li>ESP32 开发板 ×1</li>
+            <li>Micro-USB 数据线 ×1</li>
+            <li>电脑（已安装 Arduino IDE 2.3.6） ×1</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>三、实验步骤</h2>
+        
+        <h3>步骤1：硬件确认</h3>
+        <ol>
+            <li>观察 ESP32 开发板，找到板载 LED。</li>
+            <li>确认 LED 位置（通常位于 USB 接口附近，标注为 "ON" 或 "LED"）。</li>
+            <li>使用 USB 线连接 ESP32 和电脑。</li>
+            <li>观察板载 LED 是否亮起（电源指示灯）。</li>
+        </ol>
+
+        <h3>步骤2：软件准备</h3>
+        <ol>
+            <li>打开 Arduino IDE 2.3.6。</li>
+            <li>设置开发板类型：<code>工具 → 开发板 → ESP32 Arduino → ESP32 Dev Module</code></li>
+            <li>选择端口：<code>工具 → 端口 → 选择对应的 COM 端口（Windows）</code></li>
+        </ol>
+
+        <h3>步骤3：编写呼吸灯程序</h3>
+        <p>在 Arduino IDE 中输入以下代码：</p>
+        <pre><code class="language-c">// 定义LED引脚
+const int ledPin = 2;  
+
+// 设置PWM属性
+const int freq = 5000;          // 频率 5000Hz
+const int ledChannel = 0;       // PWM通道 0 (ESP32有16个通道 0-15)
+const int resolution = 8;       // 分辨率 8位 (0-255)
+
+void setup() {
+  Serial.begin(115200);
+
+  // 1. 配置 PWM 功能 (频率, 分辨率, 通道)
+  // 注意：在 ESP32 Arduino核心 v3.0+ 中，API有所变化，此处演示经典写法
+  ledcSetup(ledChannel, freq, resolution);
+  
+  // 2. 将 PWM 通道绑定到 GPIO 引脚
+  ledcAttachPin(ledPin, ledChannel);
+}
+
+void loop() {
+  // 逐渐变亮
+  for(int dutyCycle = 0; dutyCycle <= 255; dutyCycle++){   
+    ledcWrite(ledChannel, dutyCycle);   // 设置当前占空比
+    delay(10);                          // 延时控制呼吸速度
+  }
+
+  // 逐渐变暗
+  for(int dutyCycle = 255; dutyCycle >= 0; dutyCycle--){
+    ledcWrite(ledChannel, dutyCycle);   
+    delay(10);
+  }
+  
+  Serial.println("Breathing cycle completed");
+}</code></pre>
+
+        <h3>步骤4：上传程序</h3>
+        <ol>
+            <li>点击上传按钮（→）。</li>
+            <li>观察上传过程：
+                <ul>
+                    <li>如果出现 "上传失败"，尝试按住 BOOT 按钮再点击上传。</li>
+                    <li>等待直到看到 "上传成功" 提示。</li>
+                </ul>
+            </li>
+            <li>观察板载 LED 是否开始呼吸闪烁。</li>
+        </ol>
+
+        <h3>步骤5：观察效果与调试</h3>
+        <ol>
+            <li><strong>观察 LED 变化：</strong>
+                <ul>
+                    <li>LED 应缓慢变亮再缓慢变暗。</li>
+                    <li>循环往复，形成呼吸效果。</li>
+                </ul>
+            </li>
+            <li><strong>打开串口监视器：</strong>
+                <ul>
+                    <li>点击右上角 "串口监视器" 图标。</li>
+                    <li>设置波特率为 115200。</li>
+                    <li>观察输出的呼吸周期计数。</li>
+                </ul>
+            </li>
+            <li><strong>修改呼吸速度：</strong>
+                <ul>
+                    <li>修改代码中 <code>delay(10)</code> 的数值。</li>
+                    <li>数值变大 → 呼吸变慢。</li>
+                    <li>数值变小 → 呼吸变快。</li>
+                    <li>重新上传观察效果变化。</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <h2>四、常见问题及解决</h2>
+        <p><strong>问题1：LED不亮</strong></p>
+        <ul>
+            <li>检查是否选择正确的开发板型号。</li>
+            <li>确认 GPIO 引脚定义是否正确（有些板子 LED 不在 GPIO2）。</li>
+            <li>尝试其他 GPIO 引脚（如 GPIO13）。</li>
+        </ul>
+
+        <p><strong>问题2：呼吸效果不明显</strong></p>
+        <ul>
+            <li>增加 PWM 分辨率：resolution = 12（占空比范围 0-4095）。</li>
+            <li>减慢呼吸速度：增加 <code>delay()</code> 值。</li>
+        </ul>
+
+        <p><strong>问题3：上传失败</strong></p>
+        <ul>
+            <li>按住 BOOT 按钮再点击上传。</li>
+            <li>检查 USB 线是否支持数据传输。</li>
+            <li>重新选择正确的 COM 端口。</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>五、实验总结</h2>
+        <h3>知识点掌握</h3>
+        <ol>
+            <li><strong>PWM 原理：</strong> 通过调节占空比（Duty Cycle）控制 LED 平均亮度。</li>
+            <li><strong>ESP32 PWM 配置：</strong>
+                <ul>
+                    <li><code>ledcSetup()</code>：配置 PWM 通道参数（频率、分辨率）。</li>
+                    <li><code>ledcAttachPin()</code>：绑定引脚到 PWM 通道。</li>
+                    <li><code>ledcWrite()</code>：设置通道的占空比值。</li>
+                </ul>
+            </li>
+            <li><strong>呼吸灯算法：</strong> 通过循环结构（for循环）逐渐递增和递减占空比，配合 <code>delay()</code> 实现平滑过渡。</li>
+        </ol>
+    </div>
+
+</div>
+
+<footer>
+    <p>Managed with ❤️ on GitHub</p>
+</footer>
+
+</body>
+</html>
