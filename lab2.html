@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验2: 基础IO实验 - LED闪烁控制</title>
+    <style>
+        :root {
+            --primary-color: #24292e;
+            --accent-color: #0366d6;
+            --bg-color: #f6f8fa;
+            --text-color: #24292e;
+            --border-color: #e1e4e8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 6px;
+        }
+
+        h2 {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+            margin-top: 1.5em;
+        }
+
+        h3 {
+            margin-top: 1.5em;
+            color: #24292e;
+        }
+
+        code {
+            padding: 0.2em 0.4em;
+            margin: 0;
+            font-size: 85%;
+            background-color: rgba(27,31,35,0.05);
+            border-radius: 3px;
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+        }
+
+        pre {
+            padding: 16px;
+            overflow: auto;
+            font-size: 85%;
+            line-height: 1.45;
+            background-color: #f6f8fa;
+            border-radius: 3px;
+        }
+
+        ul, ol {
+            padding-left: 2em;
+        }
+
+        .step {
+            margin-bottom: 2rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #586069;
+            font-size: 0.9rem;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>实验2: 基础IO实验 - LED闪烁控制</h1>
+    <p>掌 ESP32 GPIO 输出控制基本方法</p>
+</header>
+
+<div class="container">
+    <a href="index.html" class="back-link">← 返回首页</a>
+
+    <div class="step">
+        <h2>一、实验目标</h2>
+        <p>使用 ESP32 开发板自带的 LED 灯（通常连接在 GPIO2），实现最基本的 LED 点亮和熄灭控制。</p>
+    </div>
+
+    <div class="step">
+        <h2>二、实验器材</h2>
+        <ul>
+            <li>ESP32 开发板 ×1</li>
+            <li>Micro-USB 数据线 ×1</li>
+            <li>电脑（已安装 Arduino IDE 2.3.6） ×1</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>三、实验步骤</h2>
+        
+        <h3>步骤1：硬件确认</h3>
+        <ol>
+            <li>观察 ESP32 开发板，找到板载 LED。</li>
+            <li>确认 LED 位置（通常位于 USB 接口附近，标注为 "ON" 或 "LED"）。</li>
+            <li>使用 USB 线连接 ESP32 和电脑。</li>
+            <li>观察板载 LED 是否亮起（电源指示灯）。</li>
+        </ol>
+
+        <h3>步骤2：软件准备</h3>
+        <ol>
+            <li>打开 Arduino IDE 2.3.6。</li>
+            <li>设置开发板类型：<code>工具 → 开发板 → ESP32 Arduino → ESP32 Dev Module</code></li>
+            <li>选择端口：<code>工具 → 端口 → 选择对应的 COM 端口（Windows）</code></li>
+        </ol>
+
+        <h3>步骤3：编写点灯程序</h3>
+        <p>创建新项目：</p>
+        <ol>
+            <li>点击 "文件" → "新建"。</li>
+            <li>复制以下代码到编辑区：</li>
+        </ol>
+        <pre><code class="language-c">// 定义LED引脚，ESP32通常板载LED连接在GPIO 2
+const int ledPin = 2; 
+
+void setup() {
+  // 初始化串口通信，设置波特率为115200
+  Serial.begin(115200);
+  // 将LED引脚设置为输出模式
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(ledPin, HIGH);  // 点亮LED
+  Serial.println("LED ON");    // 串口输出提示
+  delay(1000);                 // 保持1秒（1000毫秒）
+  
+  digitalWrite(ledPin, LOW);   // 熄灭LED
+  Serial.println("LED OFF");   // 串口输出提示
+  delay(1000);                 // 保持1秒
+}</code></pre>
+
+        <h3>步骤4：上传程序</h3>
+        <ol>
+            <li>点击上传按钮（→）。</li>
+            <li>观察上传过程：
+                <ul>
+                    <li>如果出现 "上传失败"，尝试按住 BOOT 按钮再点击上传。</li>
+                    <li>等待直到看到 "上传成功"（Done uploading）提示。</li>
+                </ul>
+            </li>
+            <li>观察板载 LED 是否开始闪烁。</li>
+        </ol>
+
+        <h3>步骤5：观察效果与调试</h3>
+        <ol>
+            <li><strong>观察 LED 变化：</strong>
+                <ul>
+                    <li>LED 应亮 1 秒，灭 1 秒。</li>
+                    <li>循环往复，形成闪烁效果。</li>
+                </ul>
+            </li>
+            <li><strong>打开串口监视器：</strong>
+                <ul>
+                    <li>点击右上角 "串口监视器" 图标。</li>
+                    <li>设置波特率为 115200。</li>
+                    <li>观察输出的 "LED ON" 和 "LED OFF" 信息。</li>
+                </ul>
+            </li>
+            <li><strong>修改闪烁频率：</strong>
+                <ul>
+                    <li>修改代码中 <code>delay(1000)</code> 的数值。</li>
+                    <li>数值变小 → 闪烁变快。</li>
+                    <li>数值变大 → 闪烁变慢。</li>
+                    <li>重新上传观察效果变化。</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3>步骤6：进阶实验</h3>
+        <p><strong>SOS 求救信号模式：</strong> 基于摩尔斯电码（三短、三长、三短），尝试修改代码实现 SOS 信号灯。</p>
+        <pre><code class="language-c">// SOS 示例思路
+// S: 短闪3次
+for(int i=0; i<3; i++) { digitalWrite(ledPin, HIGH); delay(200); digitalWrite(ledPin, LOW); delay(200); }
+delay(500); // 字母间隔
+// O: 长闪3次
+for(int i=0; i<3; i++) { digitalWrite(ledPin, HIGH); delay(600); digitalWrite(ledPin, LOW); delay(200); }
+delay(500);
+// S: 短闪3次
+for(int i=0; i<3; i++) { digitalWrite(ledPin, HIGH); delay(200); digitalWrite(ledPin, LOW); delay(200); }
+delay(2000); // 单词间隔</code></pre>
+    </div>
+
+    <div class="step">
+        <h2>四、常见问题及解决</h2>
+        <p><strong>问题1：LED 不亮</strong></p>
+        <ul>
+            <li>检查是否选择正确的开发板型号。</li>
+            <li>确认 GPIO 引脚定义是否正确（有些板子 LED 不在 GPIO2）。</li>
+            <li>尝试其他 GPIO 引脚（如 GPIO13）。</li>
+            <li>检查代码中 <code>pinMode</code> 是否正确设置。</li>
+        </ul>
+
+        <p><strong>问题2：LED 常亮不闪烁</strong></p>
+        <ul>
+            <li>检查 <code>delay()</code> 函数参数是否正确。</li>
+            <li>确认 <code>digitalWrite(LOW)</code> 是否正确执行。</li>
+            <li>检查是否有其他程序控制该引脚。</li>
+        </ul>
+
+        <p><strong>问题3：上传失败</strong></p>
+        <ul>
+            <li>按住 BOOT 按钮再点击上传。</li>
+            <li>检查 USB 线是否支持数据传输。</li>
+            <li>重新选择正确的 COM 端口。</li>
+            <li>重启 Arduino IDE。</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>五、实验总结</h2>
+        <h3>知识点掌握</h3>
+        <ol>
+            <li><strong>GPIO 输出控制：</strong> 学习如何设置引脚为输出模式。</li>
+            <li><strong>digitalWrite 函数：</strong> 掌握 HIGH 和 LOW 电平输出。</li>
+            <li><strong>delay 函数：</strong> 理解延时函数的作用和单位（毫秒）。</li>
+            <li><strong>串口通信：</strong> 学习使用 Serial 进行调试输出。</li>
+        </ol>
+    </div>
+
+</div>
+
+<footer>
+    <p>Managed with ❤️ on GitHub</p>
+</footer>
+
+</body>
+</html>
