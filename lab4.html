@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验4: 触摸引脚实验流程</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">Embedded System Design</a>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">首页</a>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+                <a href="javascript:void(0);" class="nav-link dropdown-toggle">课程资源</a>
+                <ul class="dropdown-menu">
+                    <li><a href="#" class="dropdown-link">开发板简介 (Board Intro)</a></li>
+                    <li><a href="#" class="dropdown-link">作业安排 (Assignments)</a></li>
+                </ul>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+                <a href="javascript:void(0);" class="nav-link dropdown-toggle">教程</a>
+                <ul class="dropdown-menu">
+                    <li><a href="github_guide.html" class="dropdown-link">GitHub指南</a></li>
+                    <li><a href="c_hello_world.html" class="dropdown-link">C语言实战</a></li>
+                </ul>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+                <a href="javascript:void(0);" class="nav-link dropdown-toggle">实验</a>
+                <ul class="dropdown-menu">
+                    <li><a href="lab1.html" class="dropdown-link">实验1-环境配置</a></li>
+                    <li><a href="lab2.html" class="dropdown-link">实验2-基础IO</a></li>
+                    <li><a href="lab3.html" class="dropdown-link">实验3-PWM呼吸灯</a></li>
+                    <li><a href="lab4.html" class="dropdown-link">实验4-触摸引脚</a></li>
+                    <li><a href="#" class="dropdown-link" style="opacity: 0.5;">实验5-Web服务器 (待更)</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<header class="page-header">
+    <h1>实验4: 触摸引脚实验流程</h1>
+    <p>学习如何通过触摸引脚控制LED和外部中断的使用</p>
+</header>
+
+<div class="container">
+    <div class="step">
+        <h2>一、实验目标</h2>
+        <p>使用ESP32自带的Touch pin也就是触摸引脚，学习如何通过触摸引脚控制LED和外部中断的使用。开发板的Touch pin引脚有多个，即下图中标注为Touch的引脚，具体引脚可见文档末尾。</p>
+    </div>
+
+    <div class="step">
+        <h2>二、实验器材</h2>
+        <ul>
+            <li>ESP32开发板 ×1</li>
+            <li>USB-C数据线 ×1</li>
+            <li>电脑（已安装Arduino IDE）×1</li>
+            <li>杜邦线（公对母）×3</li>
+            <li>LED ×1</li>
+            <li>电阻 ×1</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>三、实验步骤</h2>
+        
+        <h3>步骤1：硬件确认</h3>
+        <ol>
+            <li>使用USB线连接ESP32和电脑</li>
+            <li>观察板载LED是否亮起（电源指示灯）</li>
+            <li>将杜邦线母头连接ESP32的Touch pin引脚（通过下表选择一个）</li>
+            <li>若使用外置LED，可在面板板上搭建如下电路（LED引脚连接需接限流电阻）</li>
+        </ol>
+
+        <h3>步骤2：软件准备</h3>
+        <ol>
+            <li>打开Arduino IDE</li>
+            <li>设置开发板类型：<code>工具 → 开发板 → ESP32 Arduino → ESP32 Dev Module</code></li>
+            <li>选择端口：<code>工具 → 端口 → 选择对应的COM端口（Windows）</code></li>
+        </ol>
+
+        <h3>步骤3：编写触摸引脚控制LED程序</h3>
+        <p>在 Arduino IDE 中输入以下代码：</p>
+        <pre><code class="language-c">// 定义触摸引脚 (T0对应GPIO4)
+#define TOUCH_PIN 4
+// 定义LED引脚 (ESP32 DevKit板载LED通常是GPIO2)
+#define LED_PIN 2
+// 中断模式设置：0为轮询模式，1为中断模式
+#define EXT_ISR_MODE 0
+
+// 阈值，需要通过串口监视器观察并调整
+int threshold = 20; 
+// 触摸值
+int touchValue;
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000); // 等待串口稳定
+
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  touchValue = touchRead(TOUCH_PIN);
+  Serial.print("Touch Value: ");
+  Serial.println(touchValue);
+
+  // 简单的阈值判断逻辑
+  if (touchValue < threshold) {
+    digitalWrite(LED_PIN, HIGH); // 触摸时，值变小，LED亮
+  } else {
+    digitalWrite(LED_PIN, LOW);  // 未触摸，LED灭
+  }
+  
+  delay(100);
+}
+</code></pre>
+
+        <h3>步骤4：上传程序</h3>
+        <ol>
+            <li>点击上传按钮（→）</li>
+            <li>观察上传过程：
+                <ul>
+                    <li>如果出现"上传失败"，尝试按住BOOT按钮再点击上传</li>
+                    <li>看到"上传成功"提示</li>
+                </ul>
+            </li>
+        </ol>
+        
+        <h3>步骤5：打开串口监视器</h3>
+        <p>点击右上角放大镜图标，波特率设置为 115200。</p>
+
+        <h3>步骤6：观察效果与调试</h3>
+        <ol>
+            <li>观察用手指触摸杜邦线公头时Touch数值的变化。</li>
+            <li><strong>修改阈值：</strong>
+                <ul>
+                    <li>修改代码25行中阈值 (threshold) 实现以下效果：</li>
+                    <li>小于阈值 → LED亮</li>
+                    <li>大于阈值 → LED灭</li>
+                </ul>
+            </li>
+            <li><strong>调试中断模式：</strong>
+                <ul>
+                    <li>将代码第二行 <code>EXT_ISR_MODE</code> 值改为 1（需替换下方进阶代码）。</li>
+                    <li>用手指触摸引脚观察Touch中断实验现象。</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3>步骤7：进阶实验</h3>
+        <p>使用触摸中断和LED，实现触摸一次LED亮，再触摸一次LED灭的效果。以下是使用中断实现的代码示例：</p>
+        <pre><code class="language-c">#define TOUCH_PIN 4
+#define LED_PIN 2
+#define THRESHOLD 20 // 需要根据实际测试修改此阈值
+
+bool ledState = false;
+
+// 中断服务函数 (ISR)
+void gotTouch() {
+  ledState = !ledState;
+  digitalWrite(LED_PIN, ledState);
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  pinMode(LED_PIN, OUTPUT);
+  
+  // 绑定中断函数
+  touchAttachInterrupt(TOUCH_PIN, gotTouch, THRESHOLD);
+}
+
+void loop() {
+  // 主循环可以处理其他任务，或者置空
+  // 注意：在某些ESP32核心版本中，loop中可能需要保留简单的代码以保持看门狗复位
+  delay(100);
+}</code></pre>
+    </div>
+
+    <div class="step">
+        <h2>四、常见问题及解决</h2>
+        <p><strong>问题1：touch_value的值不变化</strong></p>
+        <ul>
+            <li>检查引脚选择是否正确</li>
+            <li>确认杜邦线连接到了正确的引脚上</li>
+            <li>检查选择的引脚是否具有Touch功能</li>
+            <li>检查代码中<code>pinMode</code>是否正确设置（注：<code>touchRead</code>会自动配置，不需手动set input）</li>
+        </ul>
+
+        <p><strong>问题2：LED不亮</strong></p>
+        <ul>
+            <li>检查用手触摸引脚时的数值是否小于阈值</li>
+            <li>阈值修改时，要将设计阈值的部分全部修改</li>
+            <li>检查LED引脚的配置</li>
+            <li>使用外置LED一定要接限流电阻</li>
+            <li>检查杜邦线的连接是否到位</li>
+        </ul>
+
+        <p><strong>问题3：无法进入TouchEvent中断服务函数</strong></p>
+        <ul>
+            <li>检查函数<code>touchAttachInterrupt</code>函数阈值的设置</li>
+            <li>阈值修改时，要将设计阈值的部分全部修改</li>
+            <li>检查函数<code>touchAttachInterrupt</code>函数第一个参数是否与引脚对应</li>
+        </ul>
+
+        <div class="note">
+            <h3>ESP32 触摸引脚对照表</h3>
+            <table style="width:100%; border-collapse: collapse; margin-top: 10px;">
+                <thead>
+                    <tr style="background-color: #f2f2f2; text-align: left;">
+                        <th style="padding: 8px; border: 1px solid #ddd;">触摸传感器</th>
+                        <th style="padding: 8px; border: 1px solid #ddd;">GPIO引脚</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T0</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO4</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T1</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO0 (慎用)</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T2</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO2 (慎用)</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T3</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO15 (慎用)</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T4</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO13</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T5</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO12</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T6</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO14</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T7</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO27</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T8</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO33</td></tr>
+                    <tr><td style="padding: 8px; border: 1px solid #ddd;">T9</td><td style="padding: 8px; border: 1px solid #ddd;">GPIO32</td></tr>
+                </tbody>
+            </table>
+            <p><strong>注意：</strong> GPIO0、GPIO2、GPIO15等引脚有特殊功能（Bootstrapping引脚），尽量避免使用。</p>
+        </div>
+
+        <p><strong>问题4：上传失败</strong></p>
+        <ul>
+            <li>按住BOOT按钮再点击上传</li>
+            <li>检查USB线是否支持数据传输</li>
+            <li>重新选择正确的COM端口</li>
+            <li>重启Arduino IDE</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>五、实验总结</h2>
+        <h3>知识点掌握</h3>
+        <ol>
+            <li>学习条件编译语句</li>
+            <li>ESP32输入设置：将引脚设置为输入</li>
+            <li>了解中断的概念</li>
+            <li>通过<code>touchRead</code>函数获取数值</li>
+            <li><code>touchAttachInterrupt</code>函数：掌握如何将中断函数和中断源绑定</li>
+        </ol>
+    </div>
+
+</div>
+
+<footer>
+    <p>Managed with ❤️ on GitHub</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
