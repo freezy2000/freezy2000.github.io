@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 开发板详细介绍 - 2026年版</title>
+    <link rel="stylesheet" href="style.css?v=20260303">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">Embedded System Design</a>
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">首页</a>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+                <a href="javascript:void(0);" class="nav-link dropdown-toggle">课程资源</a>
+                <ul class="dropdown-menu">
+                    <li><a href="board_intro.html" class="dropdown-link">开发板简介 (Board Intro)</a></li>
+                    <li><a href="#" class="dropdown-link">作业安排 (Assignments)</a></li>
+                </ul>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+                <a href="javascript:void(0);" class="nav-link dropdown-toggle">教程</a>
+                <ul class="dropdown-menu">
+                    <li><a href="github_guide.html" class="dropdown-link">GitHub指南</a></li>
+                    <li><a href="c_hello_world.html" class="dropdown-link">C语言实战</a></li>
+                </ul>
+            </li>
+            <li class="nav-item nav-item-dropdown">
+                <a href="javascript:void(0);" class="nav-link dropdown-toggle">实验</a>
+                <ul class="dropdown-menu">
+                    <li><a href="lab1.html" class="dropdown-link">实验1-环境配置</a></li>
+                    <li><a href="lab2.html" class="dropdown-link">实验2-基础IO</a></li>
+                    <li><a href="lab3.html" class="dropdown-link">实验3-PWM呼吸灯</a></li>
+                    <li><a href="lab4.html" class="dropdown-link">实验4-触摸引脚</a></li>
+                    <li><a href="#" class="dropdown-link" style="opacity: 0.5;">实验5-Web服务器 (待更)</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<header class="page-header">
+    <h1>ESP32 开发板详细介绍</h1>
+    <p>2026 年最新 ESP32 系列介绍与选型指南</p>
+</header>
+
+<div class="container">
+    <div class="step">
+        <div class="intro-box">
+            <p><strong>ESP32</strong> 是由乐鑫科技（Espressif Systems）开发的一系列<strong>低成本、低功耗、集成 Wi-Fi 和双模蓝牙</strong>的单芯片微控制器（SoC）。它是目前全球 IoT（物联网）和创客社区中最受欢迎的核心处理器之一。</p>
+        </div>
+        
+        <div style="text-align: center; margin: 2rem 0;">
+            <img src="assets/ESP32-DEV.jpg" alt="ESP32 Development Board" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <p style="color: #666; font-size: 0.9em; margin-top: 0.5rem;">ESP32 开发板实物图</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>一、 核心架构与型号系列</h2>
+        <p>ESP32 家族已经发展出多个针对不同应用场景的子系列：</p>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <thead>
+                    <tr style="background-color: #f8f9fa;">
+                        <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left;">系列</th>
+                        <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left;">核心架构</th>
+                        <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left;">主要特点</th>
+                        <th style="padding: 12px; border: 1px solid #dee2e6; text-align: left;">典型应用</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>经典 ESP32</strong></td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">Xtensa LX6 (双核/单核)</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">经典款，外设极其丰富，性能均衡。</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">通用 IoT、音频流媒体</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>ESP32-S 系列</strong></td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">Xtensa LX7 (双核)</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>高性能</strong>，S3 带有 AI 向量指令集加速，GPIO 极多。</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">AI 语音识别、图像处理</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>ESP32-C 系列</strong></td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>RISC-V</strong> (单核)</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>高性价比</strong>，引脚兼容 ESP8266，主打低成本替换。</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">智能家居插座、照明控制</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>ESP32-H 系列</strong></td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">RISC-V (单核)</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>低功耗无线</strong>，集成 <strong>Zigbee / Thread / Matter</strong>。</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">Matter 智能家居枢纽</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>ESP32-P 系列</strong></td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">RISC-V (双核)</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;"><strong>无无线连接</strong>，主打高性能多媒体、HMI 屏幕驱动。</td>
+                        <td style="padding: 12px; border: 1px solid #dee2e6;">工业面板、复杂 UI 交互</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>二、 核心硬件特性</h2>
+        <p>ESP32 能够胜任复杂任务，主要得益于其强大的片上资源：</p>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start;">
+            <div style="flex: 1; min-width: 300px;">
+                <h3>1. 处理性能</h3>
+                <p>主频通常在 160MHz 至 240MHz 之间，算力高达 600 DMIPS。</p>
+
+                <h3>2. 存储空间</h3>
+                <ul>
+                    <li><strong>RAM</strong>：内置约 520KB SRAM（S3 为 512KB）。</li>
+                    <li><strong>Flash</strong>：通常开发板板载 4MB 至 16MB Flash（程序存储）。</li>
+                    <li><strong>PSRAM</strong>：部分高级开发板（如 WROVER 模组）带有 2MB-8MB 外部扩展内存。</li>
+                </ul>
+
+                <h3>3. 无线连接</h3>
+                <ul>
+                    <li><strong>Wi-Fi</strong>：支持 802.11 b/g/n (Wi-Fi 4)，C6/C61 等新款支持 <strong>Wi-Fi 6</strong>。</li>
+                    <li><strong>蓝牙</strong>：支持蓝牙 4.2 / 5.0 (BLE 低功耗蓝牙) 及经典蓝牙。</li>
+                </ul>
+            </div>
+            
+            <div style="flex: 1; min-width: 300px;">
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <img src="assets/ESP32-SCH.jpg" alt="ESP32 Pinout Diagram" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <p style="color: #666; font-size: 0.9em; margin-top: 0.5rem;">ESP32 引脚定义图</p>
+                </div>
+
+                <h3>4. 丰富外设接口</h3>
+                <ul>
+                    <li>多达 34 个可编程 GPIO。</li>
+                    <li>12 位 ADC（多达 18 通道）、DAC。</li>
+                    <li>硬件加密加速器（AES, SHA-2, RSA, ECC）。</li>
+                    <li>通信协议：4x SPI, 2x I2C, 3x UART, I2S (音频), CAN 2.0 (TWAI)。</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>三、 常见开发板形态</h2>
+        <ul>
+            <li><strong>ESP32-DevKitC</strong>：乐鑫官方标准板，引脚全部引出，适合面包板实验。</li>
+            <li><strong>NodeMCU-32S</strong>：最常见的第三方开发板，性价比极高。</li>
+            <li><strong>ESP32-CAM</strong>：集成 200 万像素摄像头和 microSD 卡槽，常用于监控和图传项目。</li>
+            <li><strong>M5Stack / LilyGo 系列</strong>：封装成精美外壳或集成屏幕、电池，适合直接做成品原型。</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h2>四、 软件开发生态 (2026 趋势)</h2>
+        <p>ESP32 的生态系统非常成熟，支持多种编程语言：</p>
+        <ol>
+            <li><strong>Arduino (C++)</strong>：门槛最低，库文件最丰富，适合初学者和快速原型。</li>
+            <li><strong>ESP-IDF (C/C++)</strong>：官方专业级开发框架。<strong>2026 年趋势</strong>：许多底层框架（如 ESPHome）正默认转向 ESP-IDF 以获得更优的性能。</li>
+            <li><strong>MicroPython / CircuitPython</strong>：使用 Python 语言开发，支持“实时修改运行”，非常适合快速逻辑实现。
+            <li><strong>Rust</strong>：随着 ESP32 对 RISC-V 架构的全面拥抱，Rust 语言在嵌入式安全领域的开发正变得越来越流行。</li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <h2>五、 选型建议</h2>
+        <div class="note">
+            <ul>
+                <li><strong>如果你是初学者</strong>：优先选择 <strong>ESP32-DevKitC</strong> 或 <strong>ESP32-C3</strong>。</li>
+                <li><strong>如果你需要做人工智能/图像识别</strong>：选择 <strong>ESP32-S3</strong>（支持向量指令）。</li>
+                <li><strong>如果你要做超低功耗传感器</strong>：选择 <strong>ESP32-C2</strong> 或 <strong>C3</strong>。</li>
+                <li><strong>如果你想接入 Matter 生态</strong>：选择 <strong>ESP32-C6</strong> 或 <strong>H2</strong>。</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>Managed with ❤️ on GitHub</p>
+</footer>
+
+<script src="script.js?v=20260303"></script>
+</body>
+</html>
