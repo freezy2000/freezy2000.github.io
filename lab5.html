@@ -107,19 +107,19 @@ WebServer server(80);
 
 void handleRoot() {
   String html = R"rawliteral(
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>实验1</title>
-</head>
-<body style="font-family:Arial; text-align:center; margin-top:50px;">
-  <h1>ESP32 Web服务器实验</h1>
-  <h2>第一部分：静态页面显示</h2>
-  <p>如果你能看到这个页面，说明实验成功。</p>
-</body>
-</html>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;实验1&lt;/title&gt;
+&lt;/head&gt;
+&lt;body style="font-family:Arial; text-align:center; margin-top:50px;"&gt;
+  &lt;h1&gt;ESP32 Web服务器实验&lt;/h1&gt;
+  &lt;h2&gt;第一部分：静态页面显示&lt;/h2&gt;
+  &lt;p&gt;如果你能看到这个页面，说明实验成功。&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 )rawliteral";
   server.send(200, "text/html; charset=UTF-8", html);
 }
@@ -161,20 +161,20 @@ WebServer server(80);
 String makePage() {
   String state = digitalRead(LED_PIN) ? "ON" : "OFF";
   String html = R"rawliteral(
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>实验2</title>
-</head>
-<body style="font-family:Arial; text-align:center; margin-top:50px;">
-  <h1>第二部分：按钮控制 LED</h1>
-  <p>当前状态：<b>)rawliteral" + state + R"rawliteral(</b></p>
-  <a href="/on"><button style="padding:10px 20px;">点亮 LED</button></a>
-  <a href="/off"><button style="padding:10px 20px;">熄灭 LED</button></a>
-</body>
-</html>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;实验2&lt;/title&gt;
+&lt;/head&gt;
+&lt;body style="font-family:Arial; text-align:center; margin-top:50px;"&gt;
+  &lt;h1&gt;第二部分：按钮控制 LED&lt;/h1&gt;
+  &lt;p&gt;当前状态：&lt;b&gt;)rawliteral" + state + R"rawliteral(&lt;/b&gt;&lt;/p&gt;
+  &lt;a href="/on"&gt;&lt;button style="padding:10px 20px;"&gt;点亮 LED&lt;/button&gt;&lt;/a&gt;
+  &lt;a href="/off"&gt;&lt;button style="padding:10px 20px;"&gt;熄灭 LED&lt;/button&gt;&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 )rawliteral";
   return html;
 }
