@@ -78,20 +78,20 @@
         <h2>三、实验步骤</h2>
         
         <h3>步骤1：硬件确认</h3>
-        <ul>
+        <ol>
             <li>使用 USB 数据线连接 ESP32 与电脑。</li>
             <li>观察开发板电源指示灯是否正常亮起。</li>
             <li>确认板载 LED 引脚（多数 ESP32 DevKit 为 GPIO2，即 D2）。</li>
             <li>若使用外接 LED，请串联限流电阻（220Ω~1kΩ）。</li>
-        </ul>
+        </ol>
 
         <h3>步骤2：软件准备</h3>
-        <ul>
+        <ol>
             <li>打开 Arduino IDE。</li>
             <li>设置开发板：<code>工具 → 开发板 → ESP32 Arduino → ESP32 Dev Module</code>。</li>
             <li>选择端口：<code>工具 → 端口 → 选择对应串口</code>。</li>
             <li>准备好可用 WiFi（2.4GHz）。</li>
-        </ul>
+        </ol>
 
         <h3>步骤3：编写 Web 服务器程序</h3>
         
@@ -100,8 +100,8 @@
         <pre><code class="language-c">#include &lt;WiFi.h&gt;
 #include &lt;WebServer.h&gt;
 
-const char* ssid = "你的WiFi名称";
-const char* password = "你的WiFi密码";
+const char* ssid = "你的WiFi";
+const char* password = "你的密码";
 
 WebServer server(80);
 
@@ -122,15 +122,11 @@ void handleRoot() {
 
 void setup() {
   Serial.begin(115200);
-  
-  // 连接 WiFi
   WiFi.begin(ssid, password);
   Serial.print("连接WiFi");
   while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
+    delay(500); Serial.print(".");
   }
-  
   Serial.println("\n连接成功");
   Serial.print("访问地址: http://");
   Serial.println(WiFi.localIP());
@@ -148,9 +144,8 @@ void loop() {
         <pre><code class="language-c">#include &lt;WiFi.h&gt;
 #include &lt;WebServer.h&gt;
 
-const char* ssid = "你的WiFi名称";
-const char* password = "你的WiFi密码";
-
+const char* ssid = "你的WiFi";
+const char* password = "你的密码";
 const int LED_PIN = 2; // D2 常见为 GPIO2
 
 WebServer server(80);
@@ -172,34 +167,20 @@ String makePage() {
   return html;
 }
 
-void handleRoot() { 
-  server.send(200, "text/html; charset=UTF-8", makePage()); 
-}
-
-void handleOn() { 
-  digitalWrite(LED_PIN, HIGH); 
-  server.sendHeader("Location", "/"); 
-  server.send(303); 
-}
-
-void handleOff() { 
-  digitalWrite(LED_PIN, LOW); 
-  server.sendHeader("Location", "/"); 
-  server.send(303); 
-}
+void handleRoot() { server.send(200, "text/html; charset=UTF-8", makePage()); }
+void handleOn() { digitalWrite(LED_PIN, HIGH); server.sendHeader("Location","/"); server.send(303); }
+void handleOff() { digitalWrite(LED_PIN, LOW); server.sendHeader("Location","/"); server.send(303); }
 
 void setup() {
   Serial.begin(115200);
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
-
+  
   WiFi.begin(ssid, password);
   Serial.print("连接WiFi");
   while (WiFi.status() != WL_CONNECTED) {
-    delay(500); 
-    Serial.print(".");
+    delay(500); Serial.print(".");
   }
-
   Serial.println("\n连接成功");
   Serial.print("访问地址: http://");
   Serial.println(WiFi.localIP());
@@ -215,41 +196,39 @@ void loop() {
 }</code></pre>
 
         <h3>步骤4：上传程序</h3>
-        <ul>
+        <ol>
             <li>点击上传按钮（→）。</li>
             <li>如上传失败，尝试按住 BOOT 再点击上传。</li>
             <li>出现“上传成功”后进入下一步。</li>
-        </ul>
+        </ol>
         
         <h3>步骤5：访问网页</h3>
-        <ul>
+        <ol>
             <li>打开串口监视器（115200）。</li>
             <li>记录串口打印的 IP 地址（例如 192.168.1.88）。</li>
             <li>在同一局域网设备浏览器访问：<code>http://该IP地址</code>。</li>
-        </ul>
+        </ol>
 
         <h3>步骤6：效果验证</h3>
-        <ul>
+        <ol>
             <li>页面正常显示实验标题与说明（静态页面部分完成）。</li>
             <li>点击“点亮 LED”，LED 亮。</li>
             <li>点击“熄灭 LED”，LED 灭。</li>
             <li>刷新页面，状态显示能同步变化。</li>
-        </ul>
+        </ol>
 
         <h3>步骤7：进阶实验（无路由器时）</h3>
         <p>也可以使用 ESP32 开启热点 (AP 模式)，手机直接连接它进行控制。</p>
         <p>将上述代码中的 WiFi 连接部分 (setup 函数中) 替换为以下代码：</p>
-        <pre><code class="language-c">// 定义热点名称和密码
-const char* ap_ssid = "ESP32-LAB";
+        <pre><code class="language-c">const char* ap_ssid = "ESP32-LAB";
 const char* ap_pass = "12345678"; // 至少8位
 
-// 设置为 AP 模式
 WiFi.mode(WIFI_AP);
 WiFi.softAP(ap_ssid, ap_pass);
 
 Serial.println("AP已开启");
 Serial.print("AP IP: ");
-Serial.println(WiFi.softAPIP()); // 通常为 192.168.4.1</code></pre>
+Serial.println(WiFi.softAPIP()); // 通常 192.168.4.1</code></pre>
         <p><strong>验证方法：</strong>手机连接热点 <code>ESP32-LAB</code>，浏览器访问 <code>http://192.168.4.1</code>。</p>
     </div>
 
