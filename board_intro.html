@@ -60,7 +60,7 @@
         </div>
         
         <div style="text-align: center; margin: 2rem 0;">
-            <img src="assets/ESP32-DEV.jpg" alt="ESP32 Development Board" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <img src="assets/ESP32-DEV.jpg" alt="ESP32 Development Board" style="max-width: 66%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
             <p style="color: #666; font-size: 0.9em; margin-top: 0.5rem;">ESP32 开发板实物图</p>
         </div>
     </div>
@@ -138,11 +138,6 @@
             </div>
             
             <div style="flex: 1; min-width: 300px;">
-                <div style="text-align: center; margin-bottom: 1rem;">
-                    <img src="assets/ESP32-SCH.jpg" alt="ESP32 Pinout Diagram" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                    <p style="color: #666; font-size: 0.9em; margin-top: 0.5rem;">ESP32 引脚定义图</p>
-                </div>
-
                 <h3>4. 丰富外设接口</h3>
                 <ul>
                     <li>多达 34 个可编程 GPIO。</li>
@@ -155,7 +150,69 @@
     </div>
 
     <div class="step">
-        <h2>三、 常见开发板形态</h2>
+        <h2>三、 引脚定义与功能详解</h2>
+        <div style="text-align: center; margin: 2rem 0;">
+            <img src="assets/ESP32-SCH.jpg" alt="ESP32 Pinout Diagram" style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <p style="color: #666; font-size: 0.9em; margin-top: 0.5rem;">ESP32 引脚定义图</p>
+        </div>
+        <p>ESP32 开发板引脚功能丰富，支持<strong>GPIO 复用</strong>技术。以下是关键引脚的功能说明：</p>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <thead>
+                    <tr style="background-color: #f8f9fa;">
+                        <th style="padding: 10px; border: 1px solid #dee2e6;">引脚类型</th>
+                        <th style="padding: 10px; border: 1px solid #dee2e6;">GPIO 编号</th>
+                        <th style="padding: 10px; border: 1px solid #dee2e6;">功能说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>电源与复位</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">VIN, 3V3, GND, EN</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">VIN 接 5V 供电；EN 为复位键（低电平复位）。</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>只能输入</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">GPIO 34, 35, 36, 39</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">这些引脚<strong>没有上拉电阻</strong>，只能作为输入使用，常用作 ADC 输入。</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>ADC (模数转换)</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">ADC1 (32-39), ADC2 (0,2,4, etc)</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">ADC2 在 Wi-Fi 开启时无法使用，建议优先使用 ADC1 (GPIO 32-39)。</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>DAC (数模转换)</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">GPIO 25, 26</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">输出真正的模拟电压信号。</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>Touch (触摸)</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">GPIO 4, 15, 13, 12 等</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">内置电容触摸传感器，可直接连接金属片做触摸按键。</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>I2C 总线</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">GPIO 21 (SDA), 22 (SCL)</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">连接 OLED 屏幕、传感器等设备的默认接口。</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>SPI 总线</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">GPIO 23 (MOSI), 19 (MISO), 18 (CLK), 5 (CS)</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">默认 VSPI 接口，常用于 SD 卡或 TFT 屏幕。</td>
+                    </tr>
+                     <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong>特殊引脚 (Strapping)</strong></td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">GPIO 0, 2, 5, 12, 15</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">上电瞬间决定启动模式。<strong>GPIO 0</strong> 低电平按 Reset 进入下载模式。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="step">
+        <h2>四、 常见开发板形态</h2>
         <ul>
             <li><strong>ESP32-DevKitC</strong>：乐鑫官方标准板，引脚全部引出，适合面包板实验。</li>
             <li><strong>NodeMCU-32S</strong>：最常见的第三方开发板，性价比极高。</li>
@@ -165,7 +222,7 @@
     </div>
 
     <div class="step">
-        <h2>四、 软件开发生态 (2026 趋势)</h2>
+        <h2>五、 软件开发生态 (2026 趋势)</h2>
         <p>ESP32 的生态系统非常成熟，支持多种编程语言：</p>
         <ol>
             <li><strong>Arduino (C++)</strong>：门槛最低，库文件最丰富，适合初学者和快速原型。</li>
@@ -176,7 +233,7 @@
     </div>
 
     <div class="step">
-        <h2>五、 选型建议</h2>
+        <h2>六、 选型建议</h2>
         <div class="note">
             <ul>
                 <li><strong>如果你是初学者</strong>：优先选择 <strong>ESP32-DevKitC</strong> 或 <strong>ESP32-C3</strong>。</li>
