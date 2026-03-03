@@ -95,13 +95,13 @@
 
         <h3>步骤3：编写 Web 服务器程序</h3>
         
-        <h4>第一部分：仅静态页面显示</h4>
+        <p><strong>第一部分：仅静态页面显示</strong></p>
         <p>本阶段代码仅用于验证 Web 服务器的基本功能，页面上不会有控制按钮。</p>
         <pre><code class="language-c">#include &lt;WiFi.h&gt;
 #include &lt;WebServer.h&gt;
 
-const char* ssid = "你的WiFi";
-const char* password = "你的密码";
+const char* ssid = "你的WiFi名称";
+const char* password = "你的WiFi密码";
 
 WebServer server(80);
 
@@ -109,8 +109,12 @@ void handleRoot() {
   String html = R"rawliteral(
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>实验1</title></head>
-<body style="font-family:Arial;text-align:center;margin-top:50px;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实验1</title>
+</head>
+<body style="font-family:Arial; text-align:center; margin-top:50px;">
   <h1>ESP32 Web服务器实验</h1>
   <h2>第一部分：静态页面显示</h2>
   <p>如果你能看到这个页面，说明实验成功。</p>
@@ -122,11 +126,15 @@ void handleRoot() {
 
 void setup() {
   Serial.begin(115200);
+  
+  // 连接 WiFi
   WiFi.begin(ssid, password);
   Serial.print("连接WiFi");
   while (WiFi.status() != WL_CONNECTED) {
-    delay(500); Serial.print(".");
+    delay(500);
+    Serial.print(".");
   }
+  
   Serial.println("\n连接成功");
   Serial.print("访问地址: http://");
   Serial.println(WiFi.localIP());
@@ -139,13 +147,13 @@ void loop() {
   server.handleClient();
 }</code></pre>
 
-        <h4>第二部分：网页按钮控制 LED</h4>
+        <p><strong>第二部分：网页按钮控制 LED</strong></p>
         <p>在第一部分的基础上，增加对 GPIO 的控制逻辑和带按钮的网页。</p>
         <pre><code class="language-c">#include &lt;WiFi.h&gt;
 #include &lt;WebServer.h&gt;
 
-const char* ssid = "你的WiFi";
-const char* password = "你的密码";
+const char* ssid = "你的WiFi名称";
+const char* password = "你的WiFi密码";
 const int LED_PIN = 2; // D2 常见为 GPIO2
 
 WebServer server(80);
@@ -155,8 +163,12 @@ String makePage() {
   String html = R"rawliteral(
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>实验2</title></head>
-<body style="font-family:Arial;text-align:center;margin-top:50px;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实验2</title>
+</head>
+<body style="font-family:Arial; text-align:center; margin-top:50px;">
   <h1>第二部分：按钮控制 LED</h1>
   <p>当前状态：<b>)rawliteral" + state + R"rawliteral(</b></p>
   <a href="/on"><button style="padding:10px 20px;">点亮 LED</button></a>
@@ -167,9 +179,21 @@ String makePage() {
   return html;
 }
 
-void handleRoot() { server.send(200, "text/html; charset=UTF-8", makePage()); }
-void handleOn() { digitalWrite(LED_PIN, HIGH); server.sendHeader("Location","/"); server.send(303); }
-void handleOff() { digitalWrite(LED_PIN, LOW); server.sendHeader("Location","/"); server.send(303); }
+void handleRoot() {
+  server.send(200, "text/html; charset=UTF-8", makePage());
+}
+
+void handleOn() {
+  digitalWrite(LED_PIN, HIGH);
+  server.sendHeader("Location", "/");
+  server.send(303);
+}
+
+void handleOff() {
+  digitalWrite(LED_PIN, LOW);
+  server.sendHeader("Location", "/");
+  server.send(303);
+}
 
 void setup() {
   Serial.begin(115200);
@@ -179,7 +203,8 @@ void setup() {
   WiFi.begin(ssid, password);
   Serial.print("连接WiFi");
   while (WiFi.status() != WL_CONNECTED) {
-    delay(500); Serial.print(".");
+    delay(500);
+    Serial.print(".");
   }
   Serial.println("\n连接成功");
   Serial.print("访问地址: http://");
